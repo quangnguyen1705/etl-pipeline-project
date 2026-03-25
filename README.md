@@ -33,8 +33,42 @@ Hệ thống hoạt động theo luồng:
 
 ## 🏗️ Cấu trúc thư mục tổng thể.
 
+```text
 etl-pipeline-project/
 ├── backend/                # Spring Boot App
 ├── frontend/               # React App (Vite)
 └── README.md               # File hướng dẫn chung (đã soạn ở bước trước)
+```
 
+# 📂 ETL Pipeline Project Structure
+```text
+etl-pipeline-project/
+├── backend/                             # Spring Boot Application (Java)
+│   ├── src/main/java/com/quang/etl/
+│   │   ├── config/                      # Cấu hình hệ thống (Quartz, CORS, DB)
+│   │   ├── controller/                  # REST API Endpoints (Pipeline, Jobs)
+│   │   ├── service/                     # Business Logic (ETL, Scheduler)
+│   │   ├── job/                         # Quartz Job Execution (Worker logic)
+│   │   ├── model/                       # Data Models (DTO, Entity)
+│   │   ├── repository/                  # Spring Data JPA (MySQL)
+│   │   └── util/                        # Helpers (SqlGenerator, TypeMapper)
+│   ├── src/main/resources/
+│   │   ├── schema-quartz.sql            # Script khởi tạo bảng Quartz
+│   │   └── application.yml              # Cấu hình hệ thống
+│   └── pom.xml                          # Dependencies Maven
+├── frontend/                            # React Application (Vite)
+│   ├── src/
+│   │   ├── api/                         # Cấu hình Axios & API calls
+│   │   ├── components/                  # UI Components tái sử dụng
+│   │   ├── features/                    # Modules: Connection, Mapping, Scheduler
+│   │   ├── hooks/                       # Custom React Hooks
+│   │   ├── pages/                       # Pages: Dashboard, Create Pipeline
+│   │   ├── store/                       # State Management (Zustand/Redux)
+│   │   ├── utils/                       # Helpers (Cron parser, Formatter)
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── vite.config.js
+│   └── package.json                     # Dependencies NPM
+└── README.md                            # Tài liệu hướng dẫn dự án
+```
