@@ -1,5 +1,5 @@
 # 📊 ETL Pipeline Project (Spring Boot & Quartz)
-**Author:** Dang-Quang (Frederick) Nguyen
+**Author:** Dang-Quang (Frederick) Nguyen.
 **Date:** March 24th, 2026
 
 ## 📌 Mổ tả (Description)
@@ -21,5 +21,20 @@ Backend (Spring Boot)
 - MySQL Connector: Kết nối cơ sở dữ liệu đích.
 
 Frontend
-- Framework: (React / Vue / Angular tùy Quang chọn nhé).
+- Framework: React.
 - Libraries: Axios (API), React-JS-Cron (Giao diện đặt lịch).
+
+## 🏗 Kiến trúc hệ thống
+Hệ thống hoạt động theo luồng:
+- Frontend: Người dùng cấu hình kết nối nguồn -> Chọn cột -> Đặt lịch (Cron).
+- Backend (API): Nhận JSON, tạo bảng đích trong MySQL nếu chưa có.
+- Quartz: Đăng ký một JobDetail và Trigger vào MySQL (bảng QRTZ_).
+- Execution: Đến giờ hẹn, DynamicETLJob sẽ thực thi: kết nối nguồn, lấy dữ liệu và BATCH INSERT vào MySQL.
+
+## 🏗️ Cấu trúc thư mục tổng thể.
+
+etl-pipeline-project/
+├── backend/                # Spring Boot App
+├── frontend/               # React App (Vite)
+└── README.md               # File hướng dẫn chung (đã soạn ở bước trước)
+
