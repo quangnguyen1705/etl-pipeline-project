@@ -1,52 +1,21 @@
-# 📊 ETL Pipeline Project (Spring Boot & Quartz)
-**Author:** Dang-Quang (Frederick) Nguyen.
+## 📊 ETL Pipeline Project (Spring Boot & React)
 
-**Date:** March 24th, 2026
+A professional ETL (Extract, Transform, Load) system that allows users to dynamically configure data sources, map columns, and schedule automated data synchronization into MySQL.
 
-## 📌 Mô tả (Description)
-Dự án ETL (Extract, Transform, Load) cho phép người dùng tự cấu hình nguồn dữ liệu, ánh xạ cột và đặt lịch trình tự động đổ dữ liệu vào MySQL.
+## 🚀 Key Features
+- Dynamic Data Source: Supports fetching data from multiple sources: Excel files, PostgreSQL, and SQL Server.
+- Schema Mapping: Interface for users to select specific source columns and map them to target tables in MySQL.
+- Dynamic Table Creation: Automatically generates MySQL tables based on the metadata configuration sent from the Frontend.
+- Job Scheduling (Quartz): Set up automated execution using Cron Expressions.
+- Pipeline Management: Dashboard to monitor job status, execution history, and control (Start/Pause/Resume) ETL tasks.
 
-## 🚀 Tính năng chính
-- Dynamic Data Source: Hỗ trợ lấy dữ liệu từ nhiều nguồn: Excel, PostgreSQL, SQL Server.
-- Schema Mapping: Cho phép người dùng chọn các cột cụ thể từ nguồn và ánh xạ sang bảng đích trong MySQL.
-- Dynamic Table Creation: Tự động tạo bảng trong MySQL dựa trên cấu hình metadata từ Frontend.
-- Job Scheduling (Quartz): Đặt lịch chạy tự động theo thời gian tùy chỉnh (Cron Expression).
-- Job Management: Giao diện quản lý trạng thái, lịch sử chạy và tạm dừng/tiếp tục các tác vụ ETL.
+## 🏗 Project Structure
 
-## 🛠 Công nghệ sử dụng
-Backend (Spring Boot)
-- Java 17 / Spring Boot 3.x
-- Spring Data JDBC/JPA: Quản lý Database.
-- Quartz Scheduler: Trái tim điều khiển lịch trình công việc.
-- Apache POI: Xử lý đọc file Excel.
-- MySQL Connector: Kết nối cơ sở dữ liệu đích.
-
-Frontend
-- Framework: React.
-- Libraries: Axios (API), React-JS-Cron (Giao diện đặt lịch).
-
-## 🏗 Kiến trúc hệ thống
-Hệ thống hoạt động theo luồng:
-- Frontend: Người dùng cấu hình kết nối nguồn -> Chọn cột -> Đặt lịch (Cron).
-- Backend (API): Nhận JSON, tạo bảng đích trong MySQL nếu chưa có.
-- Quartz: Đăng ký một JobDetail và Trigger vào MySQL (bảng QRTZ_).
-- Execution: Đến giờ hẹn, DynamicETLJob sẽ thực thi: kết nối nguồn, lấy dữ liệu và BATCH INSERT vào MySQL.
-
-## 🏗️ Cấu trúc thư mục tổng thể.
-
-```text
-etl-pipeline-project/
-├── backend/                # Spring Boot App
-├── frontend/               # React App (Vite)
-└── README.md               # File hướng dẫn chung (đã soạn ở bước trước)
-```
-
-# 📂 ETL Pipeline Project Structure
-```text
+<pre>
 etl-pipeline-project/
 ├── backend/                             # Spring Boot Application (Java)
 │   ├── src/main/java/com/quang/etl/
-│   │   ├── config/                      # Cấu hình hệ thống (Quartz, CORS, DB)
+│   │   ├── config/                      # System Config (Quartz, CORS, DB)
 │   │   ├── controller/                  # REST API Endpoints (Pipeline, Jobs)
 │   │   ├── service/                     # Business Logic (ETL, Scheduler)
 │   │   ├── job/                         # Quartz Job Execution (Worker logic)
@@ -54,36 +23,45 @@ etl-pipeline-project/
 │   │   ├── repository/                  # Spring Data JPA (MySQL)
 │   │   └── util/                        # Helpers (SqlGenerator, TypeMapper)
 │   ├── src/main/resources/
-│   │   ├── schema-quartz.sql            # Script khởi tạo bảng Quartz
-│   │   └── application.yml              # Cấu hình hệ thống
-│   └── pom.xml                          # Dependencies Maven
+│   │   ├── schema-quartz.sql            # Quartz System Tables Script
+│   │   └── application.yml              # System Configuration
+│   └── pom.xml                          # Maven Dependencies
 ├── frontend/                            # React Application (Vite)
 │   ├── src/
-│   │   ├── api/                         # Cấu hình Axios & API calls
-│   │   ├── components/                  # UI Components tái sử dụng
+│   │   ├── api/                         # Axios Config & API Calls
+│   │   ├── components/                  # Reusable UI Components
 │   │   ├── features/                    # Modules: Connection, Mapping, Scheduler
 │   │   ├── hooks/                       # Custom React Hooks
-│   │   ├── pages/                       # Pages: Dashboard, Create Pipeline
+│   │   ├── pages/                       # Dashboard, Create Pipeline
 │   │   ├── store/                       # State Management (Zustand/Redux)
 │   │   ├── utils/                       # Helpers (Cron parser, Formatter)
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── index.html
 │   ├── vite.config.js
-│   └── package.json                     # Dependencies NPM
-└── README.md                            # Tài liệu hướng dẫn dự án
-```
-## 📝 Hướng dẫn cài đặt
+│   └── package.json                     # NPM Dependencies
+└── README.md                            # Project Documentation
+</pre>
+
+## 🛠 Tech Stack
+- Backend: Java 17, Spring Boot 3, Spring Data JPA, Quartz Scheduler, Apache POI (Excel).
+- Frontend: React (Vite), Axios, Tailwind CSS, Lucide Icons.
+- Database: MySQL (Target & Quartz Store).
+
+## 📝 Setup Instructions
 1. Database Setup
 
-Tạo database MySQL và chạy các script để khởi tạo bảng cho Quartz:
-
+Create a MySQL database and run the Quartz initialization scripts:
 ``` 
 CREATE DATABASE etl_pipeline;
--- Chạy script quartz.sql (tìm thấy trong thư viện quartz-scheduler)
+-- Execute the quartz.sql script found in the quartz-scheduler library.
 
 ```
-2. Cấu hình Backend (application.properties)
+
+2. Backend Configuration (application.properties)
+
+Update your database credentials:
+
 ```
 spring.datasource.url=jdbc:mysql://localhost:3306/etl_pipeline
 spring.datasource.username=root
@@ -93,6 +71,9 @@ spring.datasource.password=your_password
 spring.quartz.job-store-type=jdbc
 spring.quartz.jdbc.initialize-schema=always
 ```
-3. Khởi chạy
-- Backend: Chạy lệnh ./mvnw spring-boot:run
-- Frontend: Chạy lệnh npm install và npm start
+
+3. Run the Project
+
+- Backend: Run ./mvnw spring-boot:run
+- Frontend: Run npm install then npm run dev
+## 📋 API Overview
