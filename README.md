@@ -77,3 +77,13 @@ spring.quartz.jdbc.initialize-schema=always
 - Backend: Run ./mvnw spring-boot:run
 - Frontend: Run npm install then npm run dev
 ## 📋 API Overview
+
+| Method | Endpoint                              | Description                          | Request Body / Params                     |
+|--------|----------------------------------------|--------------------------------------|-------------------------------------------|
+| GET    | /api/etl/sources/columns              | Get list of columns from a source    | type=POSTGRES&url=...                     |
+| POST   | /api/etl/pipeline                     | Create table & Register Quartz Job   | PipelineDTO (JSON)                        |
+| GET    | /api/etl/jobs                         | List all scheduled ETL jobs          | None                                      |
+| PATCH  | /api/etl/jobs/{name}/pause            | Pause a specific ETL job             | jobName (Path Variable)                   |
+| PATCH  | /api/etl/jobs/{name}/resume           | Resume a paused ETL job              | jobName (Path Variable)                   |
+| DELETE | /api/etl/pipeline/{id}                | Delete pipeline & stop Schedule      | id (Path Variable)                        |
+| GET    | /api/etl/history                      | Get execution logs of all jobs       | None                                      |
