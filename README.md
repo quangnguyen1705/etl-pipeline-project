@@ -1,8 +1,9 @@
 # 📊 ETL Pipeline Project (Spring Boot & Quartz)
 **Author:** Dang-Quang (Frederick) Nguyen.
+
 **Date:** March 24th, 2026
 
-## 📌 Mổ tả (Description)
+## 📌 Mô tả (Description)
 Dự án ETL (Extract, Transform, Load) cho phép người dùng tự cấu hình nguồn dữ liệu, ánh xạ cột và đặt lịch trình tự động đổ dữ liệu vào MySQL.
 
 ## 🚀 Tính năng chính
@@ -72,3 +73,26 @@ etl-pipeline-project/
 │   └── package.json                     # Dependencies NPM
 └── README.md                            # Tài liệu hướng dẫn dự án
 ```
+## 📝 Hướng dẫn cài đặt
+1. Database Setup
+
+Tạo database MySQL và chạy các script để khởi tạo bảng cho Quartz:
+
+``` 
+CREATE DATABASE etl_pipeline;
+-- Chạy script quartz.sql (tìm thấy trong thư viện quartz-scheduler)
+
+```
+2. Cấu hình Backend (application.properties)
+```
+spring.datasource.url=jdbc:mysql://localhost:3306/etl_pipeline
+spring.datasource.username=root
+spring.datasource.password=your_password
+
+# Quartz Properties
+spring.quartz.job-store-type=jdbc
+spring.quartz.jdbc.initialize-schema=always
+```
+3. Khởi chạy
+- Backend: Chạy lệnh ./mvnw spring-boot:run
+- Frontend: Chạy lệnh npm install và npm start
