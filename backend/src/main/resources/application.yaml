@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # Thay đổi thông tin database MySQL của bạn ở đây
+    url: jdbc:mysql://localhost:3306/etl_pipeline?useSSL=false&serverTimezone=UTC
+    username: ${DB_PASSWORD:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: always # Tự động tạo bảng QRTZ_ nếu chưa có
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: ETL_Scheduler
+            instanceId: AUTO
+          jobStore:
+            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+            tablePrefix: QRTZ_
+            isClustered: false
+          threadPool:
+            threadCount: 5 # Số lượng luồng chạy ETL song song
